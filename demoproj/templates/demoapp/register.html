@@ -1,0 +1,50 @@
+{% extends "demoapp/base.html" %}
+{% block content %}
+<section class="section">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">Register</p>
+            <h2>Create your Strome account.</h2>
+            <p class="muted">Slide to solve the shard puzzle, then join the studio.</p>
+        </div>
+    </div>
+    {% if form.errors %}
+        <div class="alert error">
+            {% for field in form %}
+                {% for error in field.errors %}
+                    <div>{{ field.label }}: {{ error }}</div>
+                {% endfor %}
+            {% endfor %}
+            {% for error in form.non_field_errors %}
+                <div>{{ error }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    <form class="form-card puzzle-card" method="post" id="register-puzzle-form">
+        {% csrf_token %}
+        <div class="form-grid">
+            {{ form.username.label_tag }}{{ form.username }}
+            {{ form.email.label_tag }}{{ form.email }}
+        </div>
+        <div class="form-grid">
+            {{ form.password1.label_tag }}{{ form.password1 }}
+            {{ form.password2.label_tag }}{{ form.password2 }}
+        </div>
+        <div class="puzzle-wrap sequence-wrap">
+            <div class="puzzle-label">Tap the lights in order (2 → 5 → 3)</div>
+            <div class="sequence" id="sequence-puzzle">
+                <button type="button" class="seq-node" data-val="1">1</button>
+                <button type="button" class="seq-node" data-val="2">2</button>
+                <button type="button" class="seq-node" data-val="3">3</button>
+                <button type="button" class="seq-node" data-val="4">4</button>
+                <button type="button" class="seq-node" data-val="5">5</button>
+                <button type="button" class="seq-node" data-val="6">6</button>
+            </div>
+            <div class="puzzle-status" id="sequence-status">Locked</div>
+        </div>
+        {{ form.puzzle_token }}
+        <button class="pill primary" type="submit">Create account</button>
+    </form>
+</section>
+{% endblock %}
+

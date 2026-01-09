@@ -1,0 +1,28 @@
+{% extends "demoapp/base.html" %}
+{% block content %}
+<section class="section">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">Contact</p>
+            <h2>Talk to the Strome crew.</h2>
+            <p class="muted">Tell us about your shoot and we’ll tailor a kit.</p>
+        </div>
+    </div>
+    {% if success %}
+        <div class="alert success">Message received. We’ll reach out shortly.</div>
+    {% endif %}
+    <form class="form-card" method="post">
+        {% csrf_token %}
+        <div class="form-grid">
+            {{ form.name.label_tag }}{{ form.name }}
+            {{ form.email.label_tag }}{{ form.email }}
+            {{ form.subject.label_tag }}{{ form.subject }}
+        </div>
+        <div class="form-stack">
+            {{ form.message.label_tag }}{{ form.message }}
+        </div>
+        <button class="pill primary" type="submit">Send</button>
+    </form>
+</section>
+{% endblock %}
+

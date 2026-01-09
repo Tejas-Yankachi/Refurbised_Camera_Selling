@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strome Vision</title>
+    <link rel="stylesheet" href="{% static 'demoapp/style.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="strome-bg">
+    <div class="floating-grid"></div>
+    <header class="nav">
+        <div class="logo">STROME</div>
+        <nav>
+            <a href="{% url 'demoapp:home' %}">Home</a>
+            <a href="{% url 'demoapp:gallery' %}">Gallery</a>
+            <a href="{% url 'demoapp:contact' %}">Contact</a>
+            <a href="{% url 'demoapp:register' %}">Register</a>
+            <a class="pill" href="{% url 'demoapp:login' %}">Puzzle Login</a>
+        </nav>
+    </header>
+
+    {% if messages %}
+        <div class="flash-stack">
+            {% for message in messages %}
+                <div class="alert {% if message.tags %}{{ message.tags }}{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <main class="page">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div>Strome Imaging Lab — crafted for creators.</div>
+        <div class="footer-links">
+            <span>LinkedIn</span>
+            <span>Instagram</span>
+            <span>Support</span>
+        </div>
+    </footer>
+    <script src="{% static 'demoapp/puzzle.js' %}"></script>
+</body>
+</html>
+

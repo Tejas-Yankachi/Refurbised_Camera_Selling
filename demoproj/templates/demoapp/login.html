@@ -1,0 +1,43 @@
+{% extends "demoapp/base.html" %}
+{% block content %}
+<section class="section">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">Puzzle Login</p>
+            <h2>Rotate the dial to focus the lens.</h2>
+            <p class="muted">Align the neon ring to unlock Strome Studio.</p>
+        </div>
+    </div>
+    {% if form.errors %}
+        <div class="alert error">
+            {% for field in form %}
+                {% for error in field.errors %}
+                    <div>{{ field.label }}: {{ error }}</div>
+                {% endfor %}
+            {% endfor %}
+            {% for error in form.non_field_errors %}
+                <div>{{ error }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    <form class="form-card puzzle-card" method="post" id="login-puzzle-form">
+        {% csrf_token %}
+        <div class="form-stack">
+            {{ form.email.label_tag }}{{ form.email }}
+            {{ form.password.label_tag }}{{ form.password }}
+        </div>
+        <div class="puzzle-wrap dial-wrap">
+            <div class="puzzle-label">Rotate until the shards align</div>
+            <div class="dial" id="dial">
+                <div class="dial-ring"></div>
+                <div class="dial-indicator"></div>
+                <div class="dial-knob" id="dial-knob">↻</div>
+            </div>
+            <div class="puzzle-status" id="dial-status">Locked</div>
+        </div>
+        {{ form.puzzle_token }}
+        <button class="pill primary" type="submit">Enter Studio</button>
+    </form>
+</section>
+{% endblock %}
+

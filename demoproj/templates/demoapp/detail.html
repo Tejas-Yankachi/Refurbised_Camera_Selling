@@ -1,0 +1,25 @@
+{% extends "demoapp/base.html" %}
+{% block content %}
+<section class="section">
+    {% if not_found %}
+        <p class="muted">Camera not found.</p>
+    {% else %}
+        <div class="detail-hero">
+            <div class="detail-img" style="background-image:url('{{ camera.hero_image }}')"></div>
+            <div class="detail-body">
+                <p class="eyebrow">Strome Series</p>
+                <h1>{{ camera.name }}</h1>
+                <p class="muted">{{ camera.short_description }}</p>
+                <p class="lede">{{ camera.description }}</p>
+                <div class="card-bottom">
+                    <span class="price">₹{{ camera.price }}</span>
+                    <span class="badge">{{ camera.highlight }}</span>
+                    <span class="pill pill-soft">★ {{ camera.rating }}</span>
+                </div>
+                <a class="pill" href="{% url 'demoapp:gallery' %}">Back to gallery</a>
+            </div>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
+

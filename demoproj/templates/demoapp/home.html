@@ -1,0 +1,83 @@
+{% extends "demoapp/base.html" %}
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Strome Series</p>
+        <h1>Precision cameras built for cinematic storytelling.</h1>
+        <p class="lede">Carbon fiber frames, AI-tracking, and low-light mastery. Crafted for creators who move fast.</p>
+        <div class="cta-row">
+            <a class="pill primary" href="{% url 'demoapp:gallery' %}">Explore lineup</a>
+            <a class="pill ghost" href="{% url 'demoapp:contact' %}">Talk to a specialist</a>
+        </div>
+        <div class="badges">
+            <span>8K Ready</span>
+            <span>Carbon Fiber</span>
+            <span>Weather Sealed</span>
+        </div>
+    </div>
+    <div class="hero-card">
+        <div class="glow"></div>
+        <div class="hero-meta">
+            <p class="eyebrow">Featured</p>
+            <h3>Strome X1 Pro</h3>
+            <p>8K/60 with neural autofocus and cinematic color science.</p>
+            <div class="stat-row">
+                <div><strong>16</strong><span>Stop DR</span></div>
+                <div><strong>8K</strong><span>60 fps</span></div>
+                <div><strong>1.1kg</strong><span>Carbon build</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">Lineup</p>
+            <h2>Meet the Strome family.</h2>
+        </div>
+        <a class="text-link" href="{% url 'demoapp:gallery' %}">View all →</a>
+    </div>
+    <div class="grid">
+        {% for camera in cameras %}
+            <article class="card hover-float">
+                <div class="card-img" style="background-image:url('{{ camera.hero_image }}')"></div>
+                <div class="card-body">
+                    <div class="card-top">
+                        <h3>{{ camera.name }}</h3>
+                        <span class="pill pill-soft">★ {{ camera.rating }}</span>
+                    </div>
+                    <p class="muted">{{ camera.short_description }}</p>
+                    <div class="card-bottom">
+                        <span class="price">₹{{ camera.price }}</span>
+                        <span class="badge">{{ camera.highlight }}</span>
+                    </div>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section panel">
+    <div>
+        <p class="eyebrow">Creators</p>
+        <h2>Designed with filmmakers, tested on real sets.</h2>
+        <p class="muted">We partner with aerial pilots, doc crews, and studio teams to stress-test every Strome unit. Expect fast UI, tactile controls, and quiet fans.</p>
+    </div>
+    <div class="panel-stats">
+        <div>
+            <strong>0.8s</strong>
+            <span>Boot to record</span>
+        </div>
+        <div>
+            <strong>-12 dB</strong>
+            <span>Fan noise reduction</span>
+        </div>
+        <div>
+            <strong>4 hrs</strong>
+            <span>Hot-swap uptime</span>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
